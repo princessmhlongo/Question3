@@ -1,0 +1,30 @@
+-- Question 3: MySQL Database Creation Script
+-- This script creates the Author and FictionBook tables and inserts the required data
+
+-- Q.3.0: Create a new schema (database) and use it
+CREATE SCHEMA LibraryTest2025;
+USE LibraryTest2025;
+
+-- Q.3.1: Create the Author table
+CREATE TABLE Author (
+    AuthorID INT AUTO_INCREMENT PRIMARY KEY,
+    AuthorName VARCHAR(100) NOT NULL,
+    AuthorEmail VARCHAR(100) UNIQUE NOT NULL
+);
+
+-- Q.3.2: Create the FictionBook table
+CREATE TABLE FictionBook (
+    BookID INT AUTO_INCREMENT PRIMARY KEY,
+    BookTitle VARCHAR(200) NOT NULL,
+    AuthorID INT NOT NULL,
+    PublicationDate DATE NOT NULL,
+    FOREIGN KEY (AuthorID) REFERENCES Author(AuthorID)
+);
+
+-- Q.3.3: Insert data into Author table
+INSERT INTO Author (AuthorName, AuthorEmail) 
+VALUES ('Thabo Bless', 'thabo@yahoo.com');
+
+-- Q.3.4: Insert data into FictionBook table
+INSERT INTO FictionBook (BookTitle, AuthorID, PublicationDate) 
+VALUES ('Into The Darkness', 1, '2025-02-14');
